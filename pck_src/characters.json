@@ -1,0 +1,23 @@
+{
+  "DEFECT.aromaPrinciple": "[sine][#90EE90]还不服软？何苦胡搅蛮缠！[/#90EE90][/sine]",
+  "DEFECT.banter.alive.endTurnPing": "惊霆无声，流电擎雨。",
+  "DEFECT.banter.dead.endTurnPing": "……",
+  "DEFECT.cardsModifierDescription": "庄方宜的卡牌现在会出现在奖励和商店中。",
+  "DEFECT.cardsModifierTitle": "庄方宜卡牌",
+  "DEFECT.description": "抱着咕咕嘎嘎睡觉的庄天师一觉醒来发现自己出现在了塔下。\n一怒之下她决定掀了The Spire。",
+  "DEFECT.eventDeathPrevention": "人还在，那就什么都在。",
+  "DEFECT.goldMonologue": "[sine]这些武陵券可以用来买龙泡泡……[/sine]",
+  "DEFECT.possessiveAdjective": "她的",
+  "DEFECT.pronounObject": "她",
+  "DEFECT.pronounPossessive": "她的",
+  "DEFECT.pronounSubject": "她",
+  "DEFECT.title": "庄方宜",
+  "DEFECT.titleObject": "庄方宜",
+  "DEFECT.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。",
+  "THE_ARCHITECT.talk.DEFECT.0-0r.ancient": "你在这里做什么？",
+  "THE_ARCHITECT.talk.DEFECT.0-1r.char": "管理员在哪？",
+  "THE_ARCHITECT.talk.DEFECT.0-2r.ancient": "告诉你？凭什么。",
+  "THE_ARCHITECT.talk.DEFECT.1-0r.ancient": "为什么我买不到武陵的绝版龙泡泡？",
+  "THE_ARCHITECT.talk.DEFECT.1-1r.char": "没有武陵户口导致的。（笑）",
+  "THE_ARCHITECT.talk.DEFECT.1-2r.ancient": "（已红温）"
+}

@@ -1,0 +1,7 @@
+{
+  "idle": { "file": "idle_sheet.png", "cols": 5, "rows": 4, "frames": 20, "fps": 12, "frame_w": 512, "frame_h": 512, "loop": true },
+  "cast": { "file": "cast_sheet.png", "cols": 5, "rows": 2, "frames": 8, "fps": 12, "frame_w": 512, "frame_h": 512, "loop": false },
+  "attack": { "file": "attack_sheet.png", "cols": 5, "rows": 2, "frames": 7, "fps": 14, "frame_w": 512, "frame_h": 512, "loop": false },
+  "hit": { "file": "hit_sheet.png", "cols": 5, "rows": 2, "frames": 6, "fps": 14, "frame_w": 512, "frame_h": 512, "loop": false },
+  "die": { "file": "die_sheet.png", "cols": 5, "rows": 2, "frames": 9, "fps": 10, "frame_w": 512, "frame_h": 512, "loop": false }
+}

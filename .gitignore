@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+release/
+out/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Compiled mods and archives: distribute through GitHub Releases
+*.dll
+*.pck
+*.zip
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
