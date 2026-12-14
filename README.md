@@ -9,13 +9,14 @@
 - 在 [GitHub Releases](https://github.com/AkifuyuKaze/ZhuangFangyi_Defect/releases) 下载最新发布包。
 - 或前往 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856156248) 订阅。
 
-手动安装时，将发布包中的三个文件直接放入游戏的 `mods` 目录：
+手动安装时，在游戏的 `mods` 目录下新建文件夹 `ZhuangFangyiDefect`，将发布包中的三个文件放进去：
 
 ```text
 mods/
-├── ZhuangFangyiDefect.dll
-├── ZhuangFangyiDefect.json
-└── ZhuangFangyiDefect.pck
+└── ZhuangFangyiDefect/
+    ├── ZhuangFangyiDefect.dll
+    ├── ZhuangFangyiDefect.json
+    └── ZhuangFangyiDefect.pck
 ```
 
 典型游戏目录：
@@ -25,6 +26,8 @@ mods/
 ```
 
 无需额外创建 `assets` 文件夹，图片与配置资源均已打包进 PCK。启动游戏后启用 `ZhuangFangyiDefect`。
+
+v1.0.1 起发布包内已自带 `ZhuangFangyiDefect/` 这一层文件夹，解压到 `mods` 即可。保留这层结构的原因：游戏本体对平铺和文件夹两种放法都能加载，但 **STS2 Skin Manager（皮肤切换器）** 只识别 `mods` 下“一个 MOD 一个文件夹”的形式；三件套平铺在 `mods` 根目录时 MOD 本身能正常运行，但不会出现在皮肤切换器的列表里，无法通过面板启停。
 
 ## MOD 内容
 
@@ -130,4 +133,4 @@ GodotPCKExplorer.Console.exe -p .\pck_src .\release\ZhuangFangyiDefect.pck 3.4.5
 3. 截图或错误日志
 4. 同时启用的其他 MOD 列表
 
-当前版本：**v1.0.0**
+当前版本：**v1.0.1**
