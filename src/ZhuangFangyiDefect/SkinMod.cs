@@ -197,6 +197,8 @@ public static class SkinMod
 
 	public static void Init()
 	{
+		ModConfig.Load();
+		RitsuLibBridge.TryRegisterSettings();
 		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b5: Expected O, but got Unknown
 		settings = Load<SkinConfig>("skin_config.json") ?? new SkinConfig();
@@ -293,6 +295,10 @@ public static class SkinMod
 
 	public static void OrbHoverTipCreated(ref HoverTip __instance, OrbModel __0)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
@@ -327,6 +333,10 @@ public static class SkinMod
 
 	public static void OrbHoverPanelReady(NHoverTipSet __instance, Control __0, VFlowContainer ____textHoverTipContainer)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			Node parent = ((Node)__0).GetParent();
@@ -405,6 +415,10 @@ public static class SkinMod
 
 	public static void GuzhouRelicTexture(RelicModel __instance, MethodBase __originalMethod, ref Texture2D __result)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		if (!string.Equals(((AbstractModel)__instance).Id.Entry, "CRACKED_CORE", StringComparison.Ordinal))
 		{
 			return;
@@ -431,6 +445,10 @@ public static class SkinMod
 
 	public static void RelicViewReloaded(NRelic __instance, RelicModel? ____model)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			if (!string.Equals((____model != null) ? ((AbstractModel)____model).Id.Entry : null, "CRACKED_CORE", StringComparison.Ordinal))
@@ -475,6 +493,10 @@ public static class SkinMod
 
 	public static bool DefectTextureLookup(string __0, ref Texture2D __result)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return true;
+		}
 		try
 		{
 			string text = (IconPaths.Contains(__0) ? "mowan.png" : (string.Equals(__0, "res://images/ui/top_panel/character_icon_defect_outline.png", StringComparison.OrdinalIgnoreCase) ? "mowan_outline.png" : null));
@@ -498,6 +520,10 @@ public static class SkinMod
 
 	public static void CharacterIconTexture(CharacterModel __instance, ref Texture2D __result)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			if (__instance is Defect)
@@ -517,6 +543,10 @@ public static class SkinMod
 
 	public static void CharacterIconOutline(CharacterModel __instance, ref Texture2D __result)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			if (__instance is Defect)
@@ -536,6 +566,10 @@ public static class SkinMod
 
 	public static void CharacterIconCreated(CharacterModel __instance, Control __result)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			if (!(__instance is Defect))
@@ -560,6 +594,10 @@ public static class SkinMod
 
 	public static void CardLibraryReady(NCardLibrary __instance)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		try
 		{
 			Texture2D texture = GetTexture("mowan.png");
@@ -585,6 +623,10 @@ public static class SkinMod
 
 	public static void CharacterButtonUpdated(NCharacterSelectButton __instance)
 	{
+		if (!ModConfig.ReplaceCharacterArt)
+		{
+			return;
+		}
 		try
 		{
 			if (__instance.IsRandom || !(__instance.Character is Defect))
@@ -610,6 +652,10 @@ public static class SkinMod
 
 	public static void OrbVisualsUpdated(NOrb __instance)
 	{
+		if (!ModConfig.ReplaceIcons)
+		{
+			return;
+		}
 		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
@@ -692,13 +738,17 @@ public static class SkinMod
 
 	public static void RestSiteCharacterReady(NRestSiteCharacter __instance)
 	{
+		if (!ModConfig.ReplaceCharacterArt)
+		{
+			return;
+		}
 		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		try
 		{
 			Player player = __instance.Player;
 			if (((player != null) ? player.Character : null) is Defect)
 			{
-				AttachRoomArt((Node2D)(object)__instance, "campfire_zhuang_fangyi_rest_site.png", settings.RestSiteDisplayHeight, new Vector2(0f, -180f), 473f, 455f, 777f);
+				AttachRoomArt((Node2D)(object)__instance, "campfire_zhuang_fangyi_rest_site.png", settings.RestSiteDisplayHeight * ModConfig.ScaleFactor, new Vector2(0f, -180f), 473f, 455f, 777f);
 			}
 		}
 		catch (Exception ex)
@@ -709,12 +759,16 @@ public static class SkinMod
 
 	public static void MerchantCharacterReady(NMerchantCharacter __instance)
 	{
+		if (!ModConfig.ReplaceCharacterArt)
+		{
+			return;
+		}
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		try
 		{
 			if (string.Equals(((Node)__instance).SceneFilePath, "res://scenes/merchant/characters/defect_merchant.tscn", StringComparison.Ordinal))
 			{
-				AttachRoomArt((Node2D)(object)__instance, "merchant_zhuang_fangyi_standing_1024.png", settings.MerchantDisplayHeight, Vector2.Zero, 635f, 1009f);
+				AttachRoomArt((Node2D)(object)__instance, "merchant_zhuang_fangyi_standing_1024.png", settings.MerchantDisplayHeight * ModConfig.ScaleFactor, Vector2.Zero, 635f, 1009f);
 			}
 		}
 		catch (Exception ex)
@@ -809,6 +863,10 @@ public static class SkinMod
 
 	public static void CharacterSelected(NCharacterSelectScreen __instance, NCharacterSelectButton __0)
 	{
+		if (!ModConfig.ReplaceCharacterArt)
+		{
+			return;
+		}
 		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
@@ -957,6 +1015,10 @@ public static class SkinMod
 
 	public static bool CardPortrait(CardModel __instance, ref Texture2D __result)
 	{
+		if (!ModConfig.ReplaceCardArt)
+		{
+			return true;
+		}
 		try
 		{
 			if (settings.CardImages != null && settings.CardImages.TryGetValue(((object)__instance).GetType().Name, out string value))
@@ -979,6 +1041,10 @@ public static class SkinMod
 
 	public static void CreatureReady(NCreature __instance)
 	{
+		if (!ModConfig.ReplaceCharacterArt)
+		{
+			return;
+		}
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0091: Expected O, but got Unknown
 		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
@@ -1057,7 +1123,7 @@ public static class SkinMod
 						return;
 					}
 					Texture2D frameTexture = val3.GetFrameTexture("idle", 0);
-					float num = (float)Math.Clamp(settings.DisplayHeight, 32, 1200) / (float)frameTexture.GetHeight() * Math.Clamp(settings.Scale, 0.1f, 5f);
+					float num = (float)Math.Clamp(settings.DisplayHeight, 32, 1200) / (float)frameTexture.GetHeight() * Math.Clamp(settings.Scale, 0.1f, 5f) * ModConfig.ScaleFactor;
 					AnimatedSprite2D val4 = new AnimatedSprite2D
 					{
 						Name = "FangyiArt",

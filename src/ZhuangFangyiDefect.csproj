@@ -8,7 +8,12 @@
     <Nullable>disable</Nullable>
     <Sts2GameDir Condition="'$(Sts2GameDir)' == ''">G:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2GameDir>
     <Sts2DataDir>$(Sts2GameDir)\data_sts2_windows_x86_64</Sts2DataDir>
+
+    <!-- RitsuLib 安装目录（创意工坊物品 3747602295）。可选依赖，缺失时设置页不出现 -->
+    <RitsuLibDir Condition="'$(RitsuLibDir)' == ''">G:\SteamLibrary\steamapps\workshop\content\2868840\3747602295</RitsuLibDir>
+    <RitsuLibReferenceTarget Condition="'$(RitsuLibReferenceTarget)' == ''">0.114.0</RitsuLibReferenceTarget>
   </PropertyGroup>
+  <Import Project="$(RitsuLibDir)\RitsuLib.References.props" Condition="Exists('$(RitsuLibDir)\RitsuLib.References.props')" />
   <ItemGroup>
     <Reference Include="sts2">
       <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>

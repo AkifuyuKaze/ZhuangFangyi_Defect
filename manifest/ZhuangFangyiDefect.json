@@ -3,7 +3,7 @@
   "name": "庄方宜替换故障机器人",
   "author": "ZhuangFangyiDefect project",
   "description": "为故障机器人更换头像、选人展示、战斗动画、营地和商店立绘、孤舟及起始遗物外观，并调整部分中文对白和术语；不改变角色玩法。",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "min_game_version": "0.115.0",
   "has_pck": true,
   "has_dll": true,

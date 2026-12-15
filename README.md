@@ -112,9 +112,26 @@ GodotPCKExplorer.Console.exe -p .\pck_src .\release\ZhuangFangyiDefect.pck 3.4.5
 
 将编译得到的 DLL、`manifest/ZhuangFangyiDefect.json` 和生成的 PCK 放在同一目录，文件名统一为 `ZhuangFangyiDefect`，即可得到三件套发布版。
 
+## 设置页（可选，需要 RitsuLib）
+
+v1.0.2 起本 MOD 支持在 RitsuLib 的设置界面里开关各部分外观。**RitsuLib 不是必需依赖**：没装的话 MOD 照常运行，所有替换默认全开，只是没有设置页。
+
+装了 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295) 并在 MOD 列表里启用后，游戏设置里会多出一页「庄方宜 · 设置」：
+
+| 设置项 | 作用 |
+| --- | --- |
+| 卡面立绘 | 关闭后 91 张卡面全部恢复原版 |
+| 角色立绘 | 关闭后选人、战斗、营地、商店恢复原版形象 |
+| 图标与界面 | 关闭后角色图标、地图标记、遗物图标、能量球恢复原版 |
+| 立绘缩放 | 0.5× ~ 2.0×，同时作用于战斗、营地、商店立绘 |
+
+设置改动会立即写入 `%APPDATA%\SlayTheSpire2\zhuangfangyi_defect_config.json`，界面上的即时刷新取决于当前界面类型，最稳妥的做法是回主菜单再进一次。
+
 ## 兼容性
 
 与其他修改故障机器人角色形象、Spine 动画、卡面或相关文本的 MOD 同时启用时，可能发生资源覆盖或冲突，建议只启用一个同类外观 MOD。
+
+RitsuLib 为可选依赖，不与本 MOD 冲突。
 
 ## 素材来源与版权声明
 
@@ -133,4 +150,4 @@ GodotPCKExplorer.Console.exe -p .\pck_src .\release\ZhuangFangyiDefect.pck 3.4.5
 3. 截图或错误日志
 4. 同时启用的其他 MOD 列表
 
-当前版本：**v1.0.1**
+当前版本：**v1.0.2**
